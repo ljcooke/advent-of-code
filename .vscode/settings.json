@@ -1,4 +1,10 @@
 {
-  "editor.wordWrap": "wordWrapColumn",
-  "editor.wordWrapColumn": 100
+  "editor.tabSize": 2,
+  "[plaintext]": {
+    "editor.wordWrap": "wordWrapColumn",
+    "editor.wordWrapColumn": 80,
+  },
+  "[python]": {
+    "editor.tabSize": 4,
+  }
 }
