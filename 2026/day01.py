@@ -18,7 +18,7 @@ def multiply(values):
 
 # Multiply the three numbers that appear most often
 def part1(sorted):
-    return multiply(sorted[0:3])
+    return multiply(sorted[:3])
 
 # Multiply the three numbers that appear least often
 def part2(sorted):
