@@ -1,10 +1,17 @@
 {
   "editor.tabSize": 2,
+  "files.exclude": {
+    "csharp/*/bin": true,
+    "csharp/*/obj": true,
+  },
+  "[csharp]": {
+    "editor.tabSize": 4,
+  },
   "[plaintext]": {
     "editor.wordWrap": "wordWrapColumn",
     "editor.wordWrapColumn": 80,
   },
   "[python]": {
     "editor.tabSize": 4,
-  }
+  },
 }
