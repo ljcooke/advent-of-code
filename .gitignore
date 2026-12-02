@@ -1,2 +1,3 @@
-*.pyc
-/inputs/**/*.txt
+_input/**/*.txt
+
+/.ruby-version
