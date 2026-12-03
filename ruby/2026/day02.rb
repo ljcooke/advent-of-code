@@ -13,7 +13,6 @@ class Robot
 
   def initialize
     @distance = 0
-    @current = 0
   end
 
   def walk(program)
@@ -32,17 +31,17 @@ class Robot
   end
 
   def furthest(values)
-    (0..5).each do |i|
-      value = (@current - i + SIZE) % SIZE
+    (0...SIZE).each do |i|
+      value = (@distance - i + SIZE) % SIZE
       return value if values.include?(value)
     end
     raise ArgumentError
   end
 
   def step(value, times: 1)
-    @distance += (value - @current - 1) % SIZE + 1
+    @distance += (value - @distance - 1) % SIZE + 1
     @distance += SIZE * (times - 1) if times > 1
-    @current = @distance % SIZE
+    raise if @distance % SIZE != value
     nil
   end
 end
