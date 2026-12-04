@@ -1,8 +1,8 @@
 def parse_line(line)
   line.rstrip.chars.map do |c|
     case c
-    when "#" then :tree
-    when "." then nil
+    when "#" then true
+    when "." then false
     else raise ArgumentError, "Unexpected character: #{c.inspect}"
     end
   end
@@ -21,22 +21,35 @@ class ForestMap
     @height = @grid.size
   end
 
-  def count_squares(of: :tree)
+  def count_squares(rotations: false)
     (0..(@height - 2)).sum do |y|
       (0..(@width - 2)).sum do |x|
-        count_squares_from(x:, y:, of:)
+        count_squares_from(x:, y:, rotations:)
       end
     end
   end
 
   private
 
-  def count_squares_from(x:, y:, of:)
+  def count_squares_from(x:, y:, rotations:)
     limit = [ @width - x - 1, @height - y - 1 ].min
     (1..limit).sum do |i|
-      # puts "#{@width}x#{@height} : x=#{x} y=#{y} i=#{i} limit=#{limit}"
-      positions = [ @grid[y][x], @grid[y + i][x], @grid[y + i][x + i], @grid[y][x + i] ]
-      positions.all? { _1 == of } ? 1 : 0
+      rotations ? count_rotations(x:, y:, i:) : count_single(x:, y:, i:)
+    end
+  end
+
+  def count_single(x:, y:, i:, r: 0)
+    [
+      @grid[y][x + r],          # top left
+      @grid[y + r][x + i],      # top right
+      @grid[y + i][x + i - r],  # bottom right
+      @grid[y + i - r][x],      # bottom left
+    ].all? ? 1 : 0
+  end
+
+  def count_rotations(x:, y:, i:)
+    (0..(i - 1)).sum do |r|
+      count_single(x:, y:, i:, r:)
     end
   end
 end
@@ -46,11 +59,11 @@ def part1(fmaps)
 end
 
 def part2(fmaps)
-  "TODO"
+  fmaps.sum { _1.count_squares(rotations: true) }
 end
 
 if __FILE__ == $0
-  fmaps = $stdin.read.split("\n\n").map { ForestMap.parse(_1) }
+  fmaps = $stdin.read.strip.split("\n\n").map { ForestMap.parse(_1) }
   puts "Day 1: #{part1(fmaps)}"
   puts "Day 2: #{part2(fmaps)}"
 end
